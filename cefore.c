@@ -109,7 +109,7 @@ typedef struct _CefT_Route {
  State Variables
  ****************************************************************************************/
 
-static char cef_lsock_name[256] = {"/tmp/cbd_9896.0"};
+static char cef_lsock_name[2048] = {"/tmp/cbd_9896.0"};
 static char cef_conf_dir[PATH_MAX] = {"/usr/local/cefore"};
 static unsigned char v4prefix[16] =
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xFF, 0xFF, 0, 0, 0, 0 };
@@ -512,7 +512,9 @@ cefore_fib_add_req_send (
     int plen, 
     const unsigned char* nexthop, 
     unsigned short port,
-    char* interface
+    char* interface,				//0.2.2
+    unsigned short cost,			//0.2.2
+    unsigned short dummy_cost		//0.2.2
 ) {
     unsigned char msg[65535];
     uint16_t index;
@@ -563,11 +565,28 @@ cefore_fib_add_req_send (
     
     memcpy (&msg[index], &port, sizeof (unsigned short));
     index += sizeof (unsigned short);
-    
+ 
+     //0.2.2 S
+	/* T_COST */
+    tlv_hdr.type   = 0x0003;	/* T_COST */
+    tlv_hdr.length = 2;
+    memcpy (&msg[index], &tlv_hdr, sizeof (struct tlv_hdr));
+    index += sizeof (struct tlv_hdr);
+    memcpy (&msg[index], &cost, sizeof (unsigned short));
+    index += sizeof (unsigned short);
+
+	/* T_DUMMY */
+    tlv_hdr.type   = 0x0004;	/* T_COST */
+    tlv_hdr.length = 2;
+    memcpy (&msg[index], &tlv_hdr, sizeof (struct tlv_hdr));
+    index += sizeof (struct tlv_hdr);
+    memcpy (&msg[index], &dummy_cost, sizeof (unsigned short));
+    index += sizeof (unsigned short);
+	//0.2.2 E
+
     value16 = index - (Cmd_FibAdd_Len + sizeof (uint16_t));
     memcpy (&msg[Cmd_FibAdd_Len], &value16, sizeof (uint16_t));
     
-
     rc = send (cefore_socket, msg, index, 0);
     if (rc < 0) {
         cefore_socket = -1;

@@ -700,7 +700,8 @@ fprintf(stderr, "IF-[%s(%d)] ===== CALL cefore_fib_add_req_send(%s, nh:%s %d) ==
 #endif              //----- DEB for ROUTING -----
     rc = cefore_fib_add_req_send (
                 route->src->prefix, route->src->plen, route->nexthop, route->port, 
-                route->neigh->ifp->name);
+//0.2.2                route->neigh->ifp->name);
+                route->neigh->ifp->name, route_metric(route), route->seqno);	//0.2.2
 #endif //----- REPLACE -----
 #ifdef BABELD_CODE //+++++ REPLACE +++++
     if(rc < 0 && errno != EEXIST)
@@ -786,7 +787,8 @@ fprintf(stderr, "IF-[%s(%d)] ===== CALL cefore_fib_add_req_send(%s, nh:%s) =====
 #endif              //----- DEB for ROUTING -----
     rc = cefore_fib_add_req_send (
             new->src->prefix, new->src->plen, new->nexthop, new->port,
-            new->neigh->ifp->name);
+//0.2.2            new->neigh->ifp->name);
+            new->neigh->ifp->name, route_metric(new), new->seqno);		//0.2.2
 #endif //----- REPLACE -----
     if(rc < 0)
         return;
@@ -1931,7 +1933,8 @@ fprintf(stderr, "MPSS-[%s]: ----- Create Source entry -----\n", __FUNCTION__);
             /* Add FIB */
             rc = cefore_fib_add_req_send (
                         new_route->src->prefix, new_route->src->plen, new_route->nexthop, new_route->port,
-                        new_route->neigh->ifp->name);
+//0.2.2                        new_route->neigh->ifp->name);
+                        new_route->neigh->ifp->name, route_metric(new_route), new_route->seqno);
             if(rc < 0) {
                 return;
             }
@@ -1995,7 +1998,8 @@ fprintf(stderr, "MPSS--[%s]: ----- my_FD=%u, rcvd_metric+lc=%u -----\n"
             /* Add FIB */
             rc = cefore_fib_add_req_send (
                         new_route->src->prefix, new_route->src->plen, new_route->nexthop, new_route->port,
-                        new_route->neigh->ifp->name);
+//0.2.2                        new_route->neigh->ifp->name);
+                        new_route->neigh->ifp->name, route_metric(new_route), new_route->seqno);		//0.2.2
             if(rc < 0) {
                 return;
             } 
@@ -2150,7 +2154,8 @@ BEGIN:;
             /* Add FIB */
             rc = cefore_fib_add_req_send (
                         new_route->src->prefix, new_route->src->plen, new_route->nexthop, new_route->port,
-                        new_route->neigh->ifp->name);
+//0.2.2                        new_route->neigh->ifp->name);
+                        new_route->neigh->ifp->name, route_metric(new_route), new_route->seqno);
             if(rc < 0) {
                 return;
             } 
@@ -2236,7 +2241,8 @@ fprintf(stderr, "MPMS-[%s]: ----- Create Best Route entry -----\n", __FUNCTION__
         rc = cefore_fib_add_req_send (
                         new_route->src->prefix, new_route->src->plen, 
                         new_route->nexthop, new_route->port,
-                        new_route->neigh->ifp->name);
+//0.2.2                        new_route->neigh->ifp->name);
+                        new_route->neigh->ifp->name, route_metric(new_route), new_route->seqno);	//0.2.2
         if(rc < 0) {
             return;
         } 

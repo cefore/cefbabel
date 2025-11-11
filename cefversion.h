@@ -33,6 +33,6 @@
 #ifndef __CEFVERSION_HEADER__
 #define __CEFVERSION_HEADER__
 
-#define CEFBABELD_VERSION "cefbabeld 0.2.1 (based on babeld 1.9.1)"
+#define CEFBABELD_VERSION "cefbabeld 0.2.2 (based on babeld 1.9.1)"
 
 #endif // __CEFVERSION_HEADER__

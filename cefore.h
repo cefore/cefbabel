@@ -76,7 +76,9 @@ cefore_fib_add_req_send (
     int plen, 
     const unsigned char* nexthop, 
     unsigned short port,
-    char* interface
+    char* interface,				//0.2.2
+    unsigned short cost,			//0.2.2
+    unsigned short dummy_cost		//0.2.2
 );
 int 
 cefore_fib_del_req_send (
